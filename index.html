@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER MOTORS — Drive the Dubai Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#030406;--coal:#090b0f;--panel:#0e1117;--line:rgba(255,255,255,.14);--white:#f6f2ea;--muted:#aaa49a;--gold:#c9a35c;--gold2:#ecd29c;--display:Anton,Impact,"Arial Narrow Bold",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+::selection{background:var(--gold);color:#000}
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
+.brand{font-family:var(--display);letter-spacing:.16em;font-size:16px;line-height:1;text-shadow:0 2px 18px #000}
+.brand small{display:block;font-family:Manrope;font-weight:800;font-size:9px;letter-spacing:.52em;color:var(--gold2);margin-top:5px}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navlinks a{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:12px;text-shadow:0 2px 14px #000}
+.navlinks a:hover{color:var(--gold2)}
+.navlinks a.cta{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:11px 18px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+@media(max-width:640px){.navlinks a:not(.cta){display:none}}
+/* THE REEL: one continuous scroll zoom into the moving car.
+   Wide Dubai boulevard -> tracking beside her -> through the open window
+   -> inside the cockpit. Camera never stops pushing in; frames crossfade
+   while zooming so it reads as a single shot, not a slideshow. */
+.film{height:1150vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.frame{position:absolute;inset:-4%;opacity:0;will-change:transform,opacity}
+.frame img{width:100%;height:100%;object-fit:cover}
+#f1{opacity:1}
+#f1 img{object-position:50% 42%}#f2 img{object-position:45% 50%}#f3 img{object-position:34% 45%}#f4 img{object-position:56% 50%}#f5 img{object-position:50% 50%}
+.speedlines{position:absolute;inset:-12% -40%;z-index:4;pointer-events:none;opacity:.14;mix-blend-mode:screen;background:repeating-linear-gradient(177deg,transparent 0 110px,rgba(255,214,150,.6) 112px 114px,transparent 116px 250px,rgba(150,200,255,.45) 252px 253px,transparent 255px 400px);animation:streak .9s linear infinite}
+@keyframes streak{from{transform:translateX(5%)}to{transform:translateX(-5%)}}
+.shade{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 24%,transparent 58%,rgba(0,0,0,.88)),radial-gradient(125% 95% at 50% 44%,transparent 55%,rgba(0,0,0,.55))}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.caption{position:absolute;z-index:10;left:clamp(18px,5vw,64px);bottom:clamp(44px,8vh,84px);opacity:0;will-change:transform,opacity;max-width:min(680px,88vw);pointer-events:none}
+#cap1{opacity:1}
+.caption .num{font-size:10px;font-weight:800;letter-spacing:.5em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 16px #000}
+.caption h1,.caption h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;font-size:clamp(46px,8.5vw,116px);margin:12px 0;text-shadow:0 22px 70px rgba(0,0,0,.85)}
+.caption .outline{color:transparent;-webkit-text-stroke:2px rgba(246,242,234,.95)}
+.caption p{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(16px,2.2vw,23px);color:#efe7d7;text-shadow:0 2px 20px #000}
+.caption .cta-row{margin-top:22px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 30px;border:0;border-radius:999px;background:var(--gold);color:#0a0803;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;transition:.25s}
+.btn:hover{background:var(--gold2)}
+.scroll-hint{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:9px;font-weight:800;letter-spacing:.44em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 2px 12px #000}
+.scroll-hint i{width:52px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);display:block;animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleX(.25);transform-origin:left}55%{transform:scaleX(1)}}
+.rail{position:absolute;z-index:11;right:clamp(14px,3vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.rail .dot.on{background:var(--gold);transform:scale(1.5)}
+.rail .bar{width:2px;height:26vh;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden}
+.rail .bar i{display:block;width:100%;height:100%;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+.stage-tag{position:absolute;z-index:10;left:clamp(18px,5vw,64px);top:88px;font-size:9px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 14px #000}
+@media(max-width:760px){#f1 img{object-position:50% 40%}#f2 img{object-position:48% 50%}#f3 img{object-position:20% 45%}#f4 img{object-position:45% 50%}#f5 img{object-position:46% 50%}.caption h1,.caption h2{font-size:clamp(42px,13.5vw,64px)}.stage-tag{display:none}.rail{right:12px}.rail .bar{height:18vh}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--coal)}
+.marquee-track{display:flex;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3.4vw,36px);letter-spacing:.06em;padding:0 26px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(246,242,234,.55)}
+.marquee span b{color:var(--gold);-webkit-text-stroke:0;font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:clamp(72px,11vw,140px) clamp(18px,5vw,64px)}
+section[id],form[id]{scroll-margin-top:76px}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.48em;text-transform:uppercase;color:var(--gold)}
+h2.big{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.94;font-size:clamp(42px,7.5vw,96px);margin:14px 0 16px}
+h2.big em{font-family:"Playfair Display",serif;font-style:italic;text-transform:none;color:var(--gold2)}
+.lead{color:var(--muted);line-height:1.75;max-width:58ch;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
+.chip{min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--white);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.chip:hover{border-color:var(--gold)}.chip.active{background:var(--gold);border-color:var(--gold);color:#0a0803}
+.showcase{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000}
+.showcase .sframe{position:relative;aspect-ratio:16/9;overflow:hidden}
+.showcase .sframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 1.6s ease}
+.showcase .sframe img.on{opacity:1;transform:scale(1)}
+.showcase .sframe::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.92))}
+.showcase .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;padding:clamp(18px,3.5vw,36px)}
+.showcase .meta h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(30px,5.4vw,64px)}
+.showcase .meta .tag{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold2);font-size:clamp(15px,2vw,20px);margin-top:6px}
+.price{text-align:right}.price small{display:block;font-size:9px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.price b{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.6vw,40px);color:var(--gold2)}.price span{color:var(--muted);font-size:13px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--coal)}
+.spec{padding:20px clamp(14px,2.5vw,30px);border-right:1px solid var(--line)}.spec:last-child{border-right:0}
+.spec small{display:block;font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.spec b{font-family:var(--display);font-weight:400;font-size:clamp(20px,3vw,32px)}.spec b i{font-style:normal;color:var(--gold);font-size:.55em}
+@media(max-width:700px){.showcase .sframe{aspect-ratio:4/3.4}.specs{grid-template-columns:1fr 1fr}.spec:nth-child(2){border-right:0}.spec{border-bottom:1px solid var(--line)}.price{text-align:left}}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.gallery figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:pointer}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s ease}
+.gallery figure:hover img,.gallery figure:focus-visible img{transform:scale(1.06)}
+.gallery figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8));pointer-events:none}
+.gallery figcaption{position:absolute;left:16px;bottom:12px;z-index:1;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:18px;text-shadow:0 2px 16px #000}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.gallery img{aspect-ratio:16/10}}
+.scene{position:relative;height:118svh;padding:0}
+.scene .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.scene .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 35%,transparent 55%,rgba(0,0,0,.9))}
+.scene .word{position:absolute;inset:auto 0 24vh 0;text-align:center;z-index:2;font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,11vw,170px);line-height:.9;color:transparent;-webkit-text-stroke:2px rgba(246,242,234,.8);will-change:transform,opacity;pointer-events:none;padding:0 10px}
+.scene .note{position:absolute;z-index:3;left:clamp(18px,5vw,64px);bottom:5vh;max-width:46ch;color:#e6dfd0;line-height:1.65;font-size:15px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px}
+.scene .note b{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--gold2);margin-bottom:6px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,60px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.exp-img{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative}
+.exp-img img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.exp-img figcaption{position:absolute;left:18px;bottom:14px;font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 2px 14px #000}
+.services{margin-top:26px;border-top:1px solid var(--line)}
+.services li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:17px 2px;border-bottom:1px solid var(--line)}
+.services b{font-size:15px}.services span{color:var(--muted);font-size:13px;text-align:right}
+form.book{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+form.book h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:28px;margin-bottom:4px}
+form.book p{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:9px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field select,.field input{width:100%;min-height:52px;background:#0a0c10;border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px 14px;font-size:15px}
+.field select:focus,.field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-block:1px dashed var(--line);padding:16px 0;margin:18px 0}
+.total small{font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.total b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--gold2)}
+form.book .btn{width:100%}
+.btn.ghost2{background:transparent;border:1px solid var(--line);color:var(--white);margin-top:10px}
+.confirm{display:none;margin-top:18px;border:1px solid rgba(201,163,92,.5);background:rgba(201,163,92,.08);border-radius:14px;padding:16px;font-size:14px;line-height:1.7}
+.confirm.show{display:block}.confirm b{color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:56px clamp(18px,5vw,64px) 70px;text-align:center;background:var(--coal)}
+footer .fbrand{font-family:var(--display);font-size:clamp(32px,6vw,64px);text-transform:uppercase;line-height:1}
+footer .fbrand span{color:transparent;-webkit-text-stroke:1.5px rgba(246,242,234,.75)}
+footer p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:14px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.marquee-track,.scroll-hint i,.speedlines{animation:none}.speedlines{display:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">COMMANDER MOTORS<small>AURUM · DUBAI</small></a>
+  <div class="navlinks"><a href="#collection">Collection</a><a href="#experience">Experience</a><a class="cta" href="#book">Book a Car</a></div>
+</nav>
+<header class="film" id="top">
+  <div class="stage">
+    <div class="frame" id="f1"><img src="__IMG0__" alt="Burj Khalifa towering over Dubai at night, a black Bugatti approaching on the wet boulevard below" fetchpriority="high"></div>
+    <div class="frame" id="f2"><img src="__IMG1__" alt="Camera moves in on the black Bugatti Chiron driving through Dubai at night, young man at the wheel, Burj Khalifa behind" loading="lazy"></div>
+    <div class="frame" id="f3"><img src="__IMG2__" alt="Inside the car: young man in a black shirt driving the Bugatti, hands on the wheel, Burj Khalifa through the windshield" loading="lazy"></div>
+    <div class="frame" id="f4"><img src="__IMG3__" alt="Camera pulls out of the car: the black Bugatti drives toward the glowing glass showroom, Dubai skyline behind" loading="lazy"></div>
+    <div class="frame" id="f5"><img src="__IMG4__" alt="Inside the showroom: black Aston Martin under a gold spotlight, Burj Khalifa through the glass" loading="lazy"></div>
+    <div class="speedlines" aria-hidden="true"></div>
+    <div class="shade"></div><div class="grain"></div>
+    <div class="stage-tag" id="stageTag">Burj Khalifa — Dubai Night</div>
+    <div class="caption" id="cap1">
+      <div class="num">Commander Motors · Aurum Dubai</div>
+      <h1>Drive The<br><span class="outline">Dubai Night</span></h1>
+      <p>Burj Khalifa above. The city is awake.</p>
+      <div class="scroll-hint">Scroll — camera flies to the car<i></i></div>
+    </div>
+    <div class="caption" id="cap2">
+      <div class="num">01 — Closer To The Car</div>
+      <h2>The Machine<br><span class="outline">Arrives</span></h2>
+      <p>Black on black, headlights cutting the wet road.</p>
+    </div>
+    <div class="caption" id="cap3">
+      <div class="num">02 — Inside The Car</div>
+      <h2>His Hands<br><span class="outline">On The Wheel</span></h2>
+      <p>He drives. Dubai streaks past the glass.</p>
+    </div>
+    <div class="caption" id="cap4">
+      <div class="num">03 — Out Of The Car</div>
+      <h2>Into The<br><span class="outline">Showroom</span></h2>
+      <p>Camera pulls back — the doors are already open.</p>
+    </div>
+    <div class="caption" id="cap5">
+      <div class="num">04 — The Showroom</div>
+      <h2>Forty Cars<br><span class="outline">One Skyline</span></h2>
+      <p>Bugatti, Aston, Bentley, Ferrari, Lamborghini, Porsche — pick yours below.</p>
+      <div class="scroll-hint">Keep scrolling — collection below<i></i></div>
+    </div>
+    <div class="rail" aria-hidden="true">
+      <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="bar"><i id="progBar"></i></span>
+    </div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+<section id="collection">
+  <div class="reveal">
+    <div class="kicker">The Studio Gallery — Dubai</div>
+    <h2 class="big">Forty cars.<br><em>One skyline.</em></h2>
+    <p class="lead">Bugatti, Aston Martin, Bentley, Ferrari, Lamborghini and Porsche under one black studio roof, Burj Khalifa through the glass. Tap a car to see it under the light — demo day rates shown for the concept.</p>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Choose a car"></div>
+  <div class="showcase">
+    <div class="sframe" id="sframe">
+      <div class="meta">
+        <div><h3 id="carName"></h3><div class="tag" id="carTag"></div></div>
+        <div class="price"><small>Demo rate</small><b id="carPrice"></b> <span>/ day</span></div>
+      </div>
+    </div>
+    <div class="specs" id="specs"></div>
+  </div>
+  <div class="gallery" id="gallery" aria-label="Studio gallery"></div>
+</section>
+<section class="scene" data-scene><div class="pin">
+  <img class="bg" src="__IMG5__" alt="Black Lamborghini Huracán at night with headlights glowing" loading="lazy">
+  <div class="word">Lamborghini</div>
+  <p class="note"><b>Night predator.</b>Headlights like eyes in the dark — Dubai hears it before it sees it.</p>
+</div></section>
+<section class="scene" data-scene><div class="pin">
+  <img class="bg" src="__IMG6__" alt="Luxury sports car carbon-fibre cockpit at night" loading="lazy">
+  <div class="word">Driver's Seat</div>
+  <p class="note"><b>From airport to here.</b>Land, walk out, and the wheel is already in your hands.</p>
+</div></section>
+<section id="experience">
+  <div class="split">
+    <div>
+      <div class="kicker">The Experience</div>
+      <h2 class="big">At your door<br><em>in sixty minutes</em></h2>
+      <p class="lead">We bring the car to your hotel, your door, or the airport arrivals — then Dubai is yours: Sheikh Zayed Road under the towers, the whole city watching you arrive.</p>
+      <figure class="exp-img" style="margin-top:28px">
+        <img src="__IMG2__" alt="Young man driving the black Bugatti Chiron through Dubai at night, Burj Khalifa ahead" loading="lazy">
+        <figcaption>Sheikh Zayed Road — Dubai</figcaption>
+      </figure>
+      <ul class="services">
+        <li><b>Airport to Driver's Seat</b><span>Car waiting at arrivals</span></li>
+        <li><b>Door Delivery</b><span>At your door in 60 minutes</span></li>
+        <li><b>Chauffeur Drive</b><span>City tours &amp; events</span></li>
+        <li><b>Photo &amp; Reel Shoots</b><span>Burj Khalifa backdrop</span></li>
+      </ul>
+    </div>
+    <form class="book reveal" id="book" novalidate>
+      <h3>Your Seat Is Waiting</h3>
+      <p>Pick a machine and a date — we will prepare your booking brief instantly. Demo concept: no payment is taken here.</p>
+      <div class="field"><label for="fCar">Car</label><select id="fCar"></select></div>
+      <div class="row2">
+        <div class="field"><label for="fDate">Date</label><input type="date" id="fDate"></div>
+        <div class="field"><label for="fDays">Days</label>
+          <select id="fDays"><option>1</option><option>2</option><option>3</option><option>5</option><option>7</option></select></div>
+      </div>
+      <div class="field"><label for="fService">Service</label>
+        <select id="fService">
+          <option value="1">Self-Drive — Door Delivery in 60 Min</option>
+          <option value="1.1">Airport to Driver's Seat (+10%)</option>
+          <option value="1.25">Chauffeur Drive (+25%)</option>
+          <option value="0.6">Photo &amp; Reel Shoot (−40%)</option>
+        </select></div>
+      <div class="total"><small>Estimated total · demo</small><b id="totalOut">—</b></div>
+      <button class="btn" type="submit">Prepare Booking Brief</button>
+      <button class="btn ghost2" type="button" id="copyBtn" hidden>Copy Brief</button>
+      <div class="confirm" id="confirm" role="status"></div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="fbrand">Commander <span>Motors</span></div>
+  <p>Aurum Dubai — drive the Dubai night. Forty cars, one skyline, at your door in sixty minutes.<br>Concept showcase with demo rates.</p>
+</footer>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function ease(t){return t*t*(3-2*t);}
+function lerp(a,b,t){return a+(b-a)*t;}
+var brands=["Bugatti","Aston Martin","Bentley","Ferrari","Lamborghini","Porsche","Dubai Night"];
+var half=brands.map(function(b){return "<span>"+b+" <b>◆</b></span>";}).join("");
+document.getElementById("marqueeTrack").innerHTML=half+half;
+var film=document.querySelector(".film"),
+ frames=[document.getElementById("f1"),document.getElementById("f2"),document.getElementById("f3"),document.getElementById("f4"),document.getElementById("f5")],
+ caps=[document.getElementById("cap1"),document.getElementById("cap2"),document.getElementById("cap3"),document.getElementById("cap4"),document.getElementById("cap5")],
+ prog=document.getElementById("progBar"),tag=document.getElementById("stageTag"),
+ dots=[].slice.call(document.querySelectorAll(".rail .dot"));
+/* zoom runs the whole time a shot is on screen; the next shot starts
+   already zooming under the crossfade — the push-in never pauses */
+var SHOTS=[
+ {fx:50,fy:84,from:1.00,to:2.15,a:0.00,b:0.27},
+ {fx:54,fy:47,from:1.12,to:2.05,a:0.16,b:0.47},
+ {fx:26,fy:45,from:1.08,to:1.50,a:0.38,b:0.67},
+ {fx:40,fy:60,from:1.95,to:1.04,a:0.58,b:0.85},
+ {fx:50,fy:52,from:1.06,to:1.42,a:0.76,b:1.00}
+];
+var CAPWIN=[[-0.02,0,0.11,0.17],[0.20,0.26,0.33,0.39],[0.43,0.49,0.55,0.61],[0.65,0.71,0.76,0.82],[0.86,0.92,2,2]];
+var target=0,current=0;
+function filmProgress(){var r=film.getBoundingClientRect();var total=film.offsetHeight-window.innerHeight;return clamp(-r.top/total,0,1);}
+function renderFilm(p){
+  SHOTS.forEach(function(s,i){
+    var t=ease(seg(p,s.a,s.b));
+    var fadeIn=i===0?1:seg(p,s.a+0.04,s.a+0.16);
+    var fadeOut=i===SHOTS.length-1?1:1-seg(p,s.b-0.13,s.b-0.01);
+    var el=frames[i];
+    el.style.opacity=Math.min(fadeIn,fadeOut);
+    el.style.transformOrigin=s.fx+"% "+s.fy+"%";
+    el.style.transform="scale("+lerp(s.from,s.to,t)+") translateX("+lerp(1.2,-1.2,t)+"%)";
+  });
+  caps.forEach(function(el,i){
+    var w=CAPWIN[i];
+    el.style.opacity=Math.min(seg(p,w[0],w[1]),1-seg(p,w[2],w[3]));
+    el.style.transform="translateY("+lerp(40,0,ease(seg(p,w[0],w[1])))+"px)";
+  });
+  prog.style.transform="scaleY("+p+")";
+  var idx=p<0.20?0:p<0.40?1:p<0.60?2:p<0.80?3:4;
+  dots.forEach(function(d,i){d.classList.toggle("on",i===idx);});
+  tag.textContent=["Burj Khalifa — Dubai Night","Camera Moves To The Car","Inside — He Is Driving","Out Of The Car","Inside The Showroom"][idx];
+}
+function tick(){target=filmProgress();current+=(target-current)*(reduced?1:0.055);if(Math.abs(target-current)<0.0004)current=target;renderFilm(current);requestAnimationFrame(tick);}
+renderFilm(0);requestAnimationFrame(tick);
+var scenes=[].slice.call(document.querySelectorAll("[data-scene]"));
+function sceneTick(){
+  scenes.forEach(function(s){
+    var r=s.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
+    var p=clamp((window.innerHeight-r.top)/(window.innerHeight+r.height),0,1);
+    if(!reduced){
+      s.querySelector("img.bg").style.transform="scale("+lerp(1.18,1.02,p)+") translateY("+lerp(-2.5,2.5,p)+"%)";
+      var w=s.querySelector(".word");w.style.transform="translateY("+lerp(60,-30,p)+"px)";w.style.opacity=seg(p,0.15,0.4);
+    }
+  });
+  requestAnimationFrame(sceneTick);
+}
+requestAnimationFrame(sceneTick);
+var CARS=[
+ {id:"bugatti",name:"Bugatti Chiron",tag:"The black monarch.",img:"__IMG1__",alt:"Black Bugatti Chiron driving through Dubai at night, Burj Khalifa behind",price:14999,specs:[["Power","1,500","HP"],["0–100 km/h","2.4","SEC"],["Top Speed","420","KM/H"],["Engine","W16","QUAD-TURBO"]]},
+ {id:"aston",name:"Aston Martin DB12",tag:"British thunder, Dubai light.",img:"__IMG4__",alt:"Black Aston Martin DB12 under a gold spotlight in a Dubai studio, Burj Khalifa through the glass",price:6499,specs:[["Power","671","HP"],["0–100 km/h","3.6","SEC"],["Top Speed","325","KM/H"],["Engine","V8","TWIN-TURBO"]]},
+ {id:"bentley",name:"Bentley Continental GT",tag:"Silent authority.",img:"__IMG7__",alt:"Black Bentley Continental GT in a dark Dubai studio gallery, skyline through the glass",price:6999,specs:[["Power","650","HP"],["0–100 km/h","3.6","SEC"],["Top Speed","335","KM/H"],["Engine","W12","TWIN-TURBO"]]},
+ {id:"ferrari",name:"Ferrari Roma",tag:"La Nuova Dolce Vita.",img:"__IMG8__",alt:"Black Ferrari Roma under a gold spotlight in a Dubai studio, Burj Khalifa through the glass",price:7999,specs:[["Power","612","HP"],["0–100 km/h","3.4","SEC"],["Top Speed","320","KM/H"],["Engine","V8","TWIN-TURBO"]]},
+ {id:"lambo",name:"Lamborghini Huracán",tag:"Night predator.",img:"__IMG5__",alt:"Black Lamborghini Huracán at night, headlights on",price:7499,specs:[["Power","640","HP"],["0–100 km/h","2.9","SEC"],["Top Speed","325","KM/H"],["Engine","V10","NATURALLY ASP."]]},
+ {id:"porsche",name:"Porsche 911 Carrera",tag:"The timeless silhouette.",img:"__IMG9__",alt:"Porsche 911 side profile on black background",price:4999,specs:[["Power","450","HP"],["0–100 km/h","3.5","SEC"],["Top Speed","308","KM/H"],["Engine","Flat-6","TWIN-TURBO"]]}
+];
+var chipsEl=document.getElementById("chips"),sframe=document.getElementById("sframe"),
+ specsEl=document.getElementById("specs"),galleryEl=document.getElementById("gallery"),active=0;
+CARS.forEach(function(c,i){
+  var b=document.createElement("button");b.className="chip"+(i===0?" active":"");b.type="button";b.textContent=c.name;b.setAttribute("role","tab");
+  b.addEventListener("click",function(){selectCar(i);});chipsEl.appendChild(b);
+  var im=document.createElement("img");im.src=c.img;im.alt=c.alt;if(i===0)im.className="on";if(i>0)im.loading="lazy";sframe.appendChild(im);
+  var fig=document.createElement("figure");fig.tabIndex=0;fig.setAttribute("role","button");fig.setAttribute("aria-label","Show "+c.name);
+  fig.innerHTML='<img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><figcaption>'+c.name+'</figcaption>';
+  fig.addEventListener("click",function(){selectCar(i);document.querySelector(".showcase").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
+  galleryEl.appendChild(fig);
+});
+function money(n){return "AED "+n.toLocaleString("en-US");}
+function selectCar(i){
+  active=i;var c=CARS[i];
+  [].forEach.call(chipsEl.children,function(b,j){b.classList.toggle("active",j===i);});
+  [].forEach.call(sframe.querySelectorAll("img"),function(im,j){im.classList.toggle("on",j===i);});
+  document.getElementById("carName").textContent=c.name;
+  document.getElementById("carTag").textContent=c.tag;
+  document.getElementById("carPrice").textContent=money(c.price);
+  specsEl.innerHTML=c.specs.map(function(s){return '<div class="spec"><small>'+s[0]+'</small><b>'+s[1]+' <i>'+s[2]+'</i></b></div>';}).join("");
+  var sel=document.getElementById("fCar");if(sel)sel.value=c.id;
+  updateTotal();
+}
+var fCar=document.getElementById("fCar"),fDate=document.getElementById("fDate"),fDays=document.getElementById("fDays"),
+ fService=document.getElementById("fService"),totalOut=document.getElementById("totalOut"),
+ confirmEl=document.getElementById("confirm"),copyBtn=document.getElementById("copyBtn"),lastBrief="";
+CARS.forEach(function(c){var o=document.createElement("option");o.value=c.id;o.textContent=c.name+" — "+money(c.price)+"/day";fCar.appendChild(o);});
+var today=new Date();today.setDate(today.getDate()+1);
+fDate.min=today.toISOString().slice(0,10);fDate.value=fDate.min;
+function currentCar(){return CARS.filter(function(c){return c.id===fCar.value;})[0]||CARS[0];}
+function calcTotal(){return Math.round(currentCar().price*parseInt(fDays.value,10)*parseFloat(fService.value));}
+function updateTotal(){totalOut.textContent=money(calcTotal());}
+[fCar,fDays,fService].forEach(function(el){el.addEventListener("change",function(){
+  updateTotal();
+  if(el===fCar){var i=CARS.findIndex(function(c){return c.id===fCar.value;});if(i>=0&&i!==active)selectCar(i);}
+});});
+document.getElementById("book").addEventListener("submit",function(e){
+  e.preventDefault();var c=currentCar();
+  var ref="CM-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var svc=fService.options[fService.selectedIndex].text.replace(/\s*\(.*\)/,"");
+  lastBrief="COMMANDER MOTORS — AURUM DUBAI Booking Brief\nRef: "+ref+"\nCar: "+c.name+"\nService: "+svc+"\nDate: "+fDate.value+"\nDays: "+fDays.value+"\nDelivery: At your door in 60 minutes\nEstimated total (demo): "+money(calcTotal());
+  confirmEl.innerHTML="<b>Booking brief ready · "+ref+"</b><br>"+c.name+" · "+svc+"<br>"+fDate.value+" · "+fDays.value+" day(s) · At your door in 60 minutes<br>Estimated total (demo): <b>"+money(calcTotal())+"</b>";
+  confirmEl.classList.add("show");copyBtn.hidden=false;
+});
+copyBtn.addEventListener("click",function(){
+  if(!lastBrief)return;
+  function done(){copyBtn.textContent="Copied ✓";setTimeout(function(){copyBtn.textContent="Copy Brief";},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastBrief).then(done).catch(done);}else done();
+});
+selectCar(0);
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:0.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+})();
+</script>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
